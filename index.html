@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ece4d6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#26221d" />
+    <meta name="description" content="家具を置いて、3Dと手書き風2Dで部屋づくりを楽しめるルームプランナー。" />
+    <link rel="manifest" href="./assets/manifest.webmanifest" />
+    <link rel="icon" href="./assets/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <title>3Dルームプランナー</title>
+    <link rel="stylesheet" href="./assets/app.css" />
+    <script type="module" src="./assets/app.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function () {
+            /* offline/install is a bonus; never break the app */
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
