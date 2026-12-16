@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="./assets/app.css" />
     <script type="module" src="./assets/app.js"></script>
     <style>
-      /* Room Planner Duo rp v6 (2026-12-16): closed + open-horizontal
+      /* Room Planner Duo rp v7 (2026-12-16): closed + open-horizontal
          pill covers the top-right folder button; plan-name label
          truncates under pill when closed. Shift top bar right padding
          84px in those bands; nudge label left when closed. */
@@ -23,10 +23,11 @@
         div[class*="pt-safe"] { padding-right: 84px !important; }
       }
       @media (min-width: 440px) and (max-width: 520px) {
-        /* rp v6: label was shifted too far left and clipped; pin it
+        /* rp v7: label was shifted too far left and clipped; pin it
            left with ellipsis instead. */
         div[class*="4.25rem"] {
           left: 8px !important; transform: none !important;
+          translate: none !important;
           max-width: calc(100vw - 96px);
         }
         div[class*="4.25rem"] > div {
@@ -34,20 +35,38 @@
         }
       }
       @media (min-width: 900px) and (max-width: 1000px) {
-        /* rp v6: top-left icons hard to tap against the case edge. */
+        /* rp v7: top-left icons hard to tap against the case edge. */
         div[class*="pt-safe"] { padding-left: 28px !important; }
       }
       @media (min-width: 440px) and (max-width: 520px),
              (min-width: 900px) and (max-width: 1000px) {
-        /* rp v6: side tray is docked (not freely draggable); its top
+        /* rp v7: side tray is docked (not freely draggable); its top
            slid under the pill. Drop it 44px and cap its height. */
         div[class*="top-1/2"] { top: calc(50% + 44px) !important; }
         div[class*="top-1/2"] > div { max-height: calc(100dvh - 15rem) !important; }
       }
+      /* rp v7: hint bar overlaps tray. Closed (bottom tray): raise
+         hint above tray. Horizontal (side tray): pad hint clear of
+         whichever side the tray docks. */
+      @media (min-width: 440px) and (max-width: 520px) {
+        div[class*="bottom-24"], div[class*="bottom-44"] {
+          bottom: 11.75rem !important;
+        }
+      }
+      @media (min-width: 900px) and (max-width: 1000px) {
+        body:has(div[class*="top-1/2"][class*="left-2"])
+          div[class*="bottom-24"],
+        body:has(div[class*="top-1/2"][class*="left-2"])
+          div[class*="bottom-44"] { padding-left: 140px !important; }
+        body:has(div[class*="top-1/2"][class*="right-2"])
+          div[class*="bottom-24"],
+        body:has(div[class*="top-1/2"][class*="right-2"])
+          div[class*="bottom-44"] { padding-right: 140px !important; }
+      }
     </style>
     <script>
-      // Duo diag rp v6 (temporary)
-      window.addEventListener("load",function(){var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:9999;background:rgba(0,0,0,.78);color:#fff;font:12px/1.6 monospace;padding:6px 8px;border-radius:8px;pointer-events:none;white-space:pre";document.body.appendChild(d);function u(){d.textContent="rp v6 inner "+window.innerWidth+"x"+window.innerHeight+" doc "+document.documentElement.clientWidth+"x"+document.documentElement.clientHeight;}u();setInterval(u,1000);window.addEventListener("resize",u);});
+      // Duo diag rp v7 (temporary)
+      window.addEventListener("load",function(){var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:9999;background:rgba(0,0,0,.78);color:#fff;font:12px/1.6 monospace;padding:6px 8px;border-radius:8px;pointer-events:none;white-space:pre";document.body.appendChild(d);function u(){d.textContent="rp v7 inner "+window.innerWidth+"x"+window.innerHeight+" doc "+document.documentElement.clientWidth+"x"+document.documentElement.clientHeight;}u();setInterval(u,1000);window.addEventListener("resize",u);});
     </script>
   </head>
   <body>

@@ -3,14 +3,14 @@
 // Standing rule: NETWORK-FIRST for navigation/page loads with a short
 // timeout (~4s) falling back to cache — never pure cache-first, so an
 // installed home-screen app always picks up the new version.
-// Cache name MUST be bumped (room-planner-v6 -> v4 ...) on every content
+// Cache name MUST be bumped (room-planner-v7 -> v4 ...) on every content
 // push, otherwise the new service worker never takes over the old cache.
 //
 // Precache: app shell (HTML/JS/CSS/manifest/icons).
 // Same-origin static assets (JS/CSS/icons): cache-first, safe because the
 // cache name is versioned per push. Everything else: network, no caching.
 
-const CACHE = "room-planner-v6";
+const CACHE = "room-planner-v7";
 const NAV_TIMEOUT_MS = 4000;
 
 const PRECACHE = [
